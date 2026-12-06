@@ -1,0 +1,33 @@
+# Model files and weights
+*.tflite
+*.h5
+*.pth
+*.onnx
+*.bin
+*.tflm
+
+# Environments and build output
+venv/
+.venv/
+__pycache__/
+*.pyc
+build/
+Debug/
+Release/
+*.o
+*.elf
+*.hex
+
+# Raw data and logs (large; kept outside git)
+data/raw/
+results/raw/*.log
+*.wav
+
+# Local secrets
+.env
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

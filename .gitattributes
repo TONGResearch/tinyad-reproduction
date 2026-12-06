@@ -1,0 +1,4 @@
+# Store and check out text files with LF on every machine.
+# The Windows bench has core.autocrlf=true, and generated JSON is
+# compared byte for byte, so line endings must not depend on the OS.
+* text=auto eol=lf
