@@ -19,16 +19,17 @@ the paper disagree, or a value disagrees with the paper's own formula.
 | --- | --- | --- |
 | Physical hardware | None. The target class is "MCU with ≤1 MB Flash and ≤64 kB SRAM"; NodeMCU is named only as an example device class. | §I, §IV-B4 |
 | Latency | MCU inference is **simulated** (single-thread and multi-thread pipelines) and compared with on-CPU inference. CPU model NOT STATED. Flash read cost (25 µs per 8 kB page) is taken from a JPL report, not measured. | §IV-C, Table V, ref. [19] |
-| Peak memory | Called "peak activation size", reported in kB for **float32**. Per-layer formulas are given (Fig. 4, Fig. 6) and they **include the current layer's weights** (s_k terms). How the numbers were obtained (formula vs. instrumented run) is NOT STATED; we treat them as analytic. | §I, §III, Fig. 4, Fig. 6, Table IV |
+| Peak memory | Called "peak activation size", reported in kB for **float32**. Per-layer formulas are given (Fig. 4, Fig. 6) and they **include the current layer's weights** (s_k terms). How the numbers were obtained (formula vs. instrumented run) is NOT STATED; we treat them as paper-reported values whose generation method is unspecified. | §I, §III, Fig. 4, Fig. 6, Table IV |
 | Inference framework / compiler | NOT STATED. No TFLite Micro, X-CUBE-AI or CMSIS-NN. Weights are stored per layer in a file (".json" given as an example); convolution via im2col. | §I, §III |
 | Numeric precision | float32, stated in the header of Table IV's peak-memory column. Quantization appears only in related work. | Table IV, §V |
 | Energy | Not reported. | — |
 | Code | No official public code was found in the sources checked (arXiv v1 text; the corresponding author's public publication list, 2026-12-06). The paper contains no repository link. | whole paper |
 
 **Consequence for this repository.** The reproduction target for memory, MACs and model
-size is the paper's *analytic* numbers. Measurements on our STM32F407 are an extension the
-paper did not do. They must be reported as "measured on hardware vs. the paper's analytic
-estimate", never as "matching the paper's board results".
+size is the paper-reported values, whose generation method is unspecified; we recompute them
+from the printed formulas. Measurements on our STM32F407 are an extension the paper did not
+do. They must be reported as "measured on hardware vs. the paper-reported value", never as
+"matching the paper's board results".
 
 ## 2. Memory model as printed
 
@@ -64,11 +65,13 @@ channel, s_k size of one kernel, m number of patches. Peak memory = maximum over
 - NOT STATED: window stride; normalisation; whether the split is chronological; how a window's
   label is derived from point labels; sampling rate of SKAB and Yahoo; shape of the 2D
   tri-domain input (features × time steps).
-- SKAB timestamps (our observation, not from the paper): the CSVs have one-second
-  timestamps with gaps. At SKAB commit `2778b44`, `data/valve1/1.csv` has 1,145 rows
-  between 10:34:33 and 10:54:33 (1,200 s) with 56 gaps longer than one second, so a
-  1,200-sample window does not always span 20 minutes. The paper does not say how
-  gaps are handled.
+- Window duration vs. data continuity. The "20 min" given for L = 1200 (§IV-A2) is a
+  nominal conversion at one sample per second. Whether the raw series are continuous is a
+  separate question. Our observation, not from the paper: SKAB timestamps have one-second
+  resolution but contain gaps. At SKAB commit `2778b44`, `data/valve1/1.csv` has 1,145 rows
+  between 10:34:33 and 10:54:33 (1,200 s): 1,088 steps of 1 s and 56 steps of 2 s. A
+  1,200-sample SKAB window therefore does not always span 20 minutes. The paper does not
+  say how gaps are handled.
 - Access (our note, not from the paper; confirm when applying): SKAB is public; SWaT is
   distributed by iTrust (SUTD) on request; Yahoo S5 is distributed through Yahoo Webscope
   under a data agreement.
