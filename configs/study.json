@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "paper": {
+    "id": "arXiv:2303.03611v1",
+    "title": "TinyAD: Memory-efficient anomaly detection for time series data in Industrial IoT",
+    "facts": "docs/paper-facts.md"
+  },
+  "dataset": "SKAB",
+  "frozen": false,
+  "phases": {
+    "1": "analytic peak memory, MACs and model size",
+    "2": "training and F1",
+    "3": "measurement on STM32F407"
+  },
+  "settings": {
+    "split_fractions": {
+      "value": {"train": 0.6, "validation": 0.1, "test": 0.3},
+      "source": "paper",
+      "where": "§IV-A2"
+    },
+    "window_length": {
+      "value": 1200,
+      "source": "paper",
+      "where": "§IV-A2"
+    },
+    "input": {
+      "value": "raw one-dimensional series",
+      "source": "paper",
+      "where": "§IV-B1, Table IV"
+    },
+    "skab_revision": {
+      "value": {"candidate_commit": "b2c0d46c2971dcbfe71e26087b6d231998bb91c2"},
+      "source": "decision",
+      "where": "the paper cites the 2020 release and names no revision; this GitHub commit is a candidate only, and its CSVs match the last commit before submission (2778b4473e3057e8271fcad5b686be8a8a588755); the paper's exact subset is open (skab_subset)"
+    },
+    "signal": {
+      "value": "Volume Flow RateRMS",
+      "source": "inferred",
+      "where": "§IV-A1 names the signal 'RateRMS'; the SKAB column carrying that name is 'Volume Flow RateRMS'"
+    },
+    "kernel_size": {
+      "value": 3,
+      "source": "paper",
+      "where": "Table III"
+    },
+    "filters": {
+      "value": {"regular": 16, "depthwise": 32},
+      "source": "paper",
+      "where": "Table III; which layers the counts apply to is open (layers)"
+    },
+    "depthwise_multiplier": {
+      "value": 2,
+      "source": "paper",
+      "where": "§IV-B2, the experiment reported there; whether every SKAB depthwise layer uses it is open (layers)"
+    },
+    "patches": {
+      "value": 3,
+      "source": "paper",
+      "where": "§IV-B4, Table IV caption"
+    },
+    "precision": {
+      "value": "float32",
+      "source": "paper",
+      "where": "Table IV, header of the peak-memory column"
+    },
+    "sram_budget": {
+      "value": "64 kB",
+      "source": "paper",
+      "where": "§I; byte count depends on kilobyte"
+    },
+    "seeds": {
+      "value": [0, 1, 2],
+      "source": "decision",
+      "where": "paper gives no seeds or run count; three seeds is this project's minimum"
+    }
+  },
+  "unresolved": [
+    {
+      "id": "layers",
+      "question": "Exact layer list, pooling, stride, padding and fully connected widths of RG-CNN and DW-CNN for SKAB.",
+      "blocks_phase": 1,
+      "facts": "Q3"
+    },
+    {
+      "id": "kilobyte",
+      "question": "Is 1 kB 1000 or 1024 bytes in Table IV and Fig. 8?",
+      "blocks_phase": 1,
+      "facts": "Q4"
+    },
+    {
+      "id": "fc_in_peak_memory",
+      "question": "Do fully connected layers count toward peak memory, and how much of their weights is resident?",
+      "blocks_phase": 1,
+      "facts": "Q5"
+    },
+    {
+      "id": "skab_subset",
+      "question": "Which SKAB files and rows make up the 18,161 points, in which order, and from which data generation?",
+      "blocks_phase": 2,
+      "facts": "§3"
+    },
+    {
+      "id": "objective",
+      "question": "Forecasting with an error threshold, or direct window classification?",
+      "blocks_phase": 2,
+      "facts": "Q1"
+    },
+    {
+      "id": "window_labels_and_stride",
+      "question": "How is a window labelled from point labels, and what is the window stride?",
+      "blocks_phase": 2,
+      "facts": "Q2"
+    },
+    {
+      "id": "split_order",
+      "question": "Is the 60/10/30 split chronological, and is it taken per run or over the joined series?",
+      "blocks_phase": 2,
+      "facts": "§3"
+    },
+    {
+      "id": "normalisation",
+      "question": "How is the input normalised, and on which split are the statistics fitted?",
+      "blocks_phase": 2,
+      "facts": "§3"
+    },
+    {
+      "id": "training",
+      "question": "Loss, optimiser, learning rate, epochs and batch size.",
+      "blocks_phase": 2,
+      "facts": "§4"
+    },
+    {
+      "id": "score_threshold_f1",
+      "question": "Anomaly score, threshold selection on validation data, and F1 convention (point-wise or event-adjusted).",
+      "blocks_phase": 2,
+      "facts": "§4"
+    },
+    {
+      "id": "board_toolchain",
+      "question": "Compiler, flags, kernel library and memory placement used on the STM32F407.",
+      "blocks_phase": 3,
+      "facts": "§1, §8"
+    }
+  ]
+}
