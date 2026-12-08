@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "scope": "Selected SKAB paths; the TinyAD sample subset is unverified.",
+  "earlier_commit": "8723346f76678e30bd72027d70886c8762816001",
+  "later_commit": "2778b4473e3057e8271fcad5b686be8a8a588755",
+  "numeric_tolerance": {
+    "relative": "1E-12",
+    "absolute": "1E-12"
+  },
+  "samples": [
+    {
+      "path": "data/other/11.csv",
+      "earlier": {
+        "git_blob_sha": "de8b5dc6032406e85b6b91a404eb46debe382334",
+        "sha256": "de8491754bcec701fcd4278eeb8c2d308daea197dd8cd52dddfe84b5e55c3925",
+        "size_bytes": 75065,
+        "columns": [
+          "datetime",
+          "Accelerometer1RMS",
+          "Accelerometer2RMS",
+          "Current",
+          "Pressure",
+          "Temperature",
+          "Thermocouple",
+          "Voltage",
+          "Volume Flow RateRMS",
+          "anomaly",
+          "changepoint"
+        ],
+        "row_count": 665,
+        "min_timestamp": "2020-03-01 16:28:16",
+        "max_timestamp": "2020-03-01 16:43:52",
+        "adjacent_step_seconds_counts": {
+          "1": 632,
+          "2": 31,
+          "242": 1
+        },
+        "label_counts": {
+          "anomaly": {
+            "0": 281,
+            "1": 384
+          },
+          "changepoint": {
+            "0": 661,
+            "1": 4
+          }
+        }
+      },
+      "later": {
+        "git_blob_sha": "9887341c06a845f372f64ddc26cb3b71e2dd94c5",
+        "sha256": "98a2fff3b6516205ae2e12f2dd30d7f08465fe4321a1bd5cf823396985ecb37b",
+        "size_bytes": 112720,
+        "columns": [
+          "datetime",
+          "Accelerometer1RMS",
+          "Accelerometer2RMS",
+          "Current",
+          "Pressure",
+          "Temperature",
+          "Thermocouple",
+          "Voltage",
+          "Volume Flow RateRMS",
+          "anomaly",
+          "changepoint"
+        ],
+        "row_count": 1190,
+        "min_timestamp": "2020-02-08 18:10:42",
+        "max_timestamp": "2020-02-08 18:31:36",
+        "adjacent_step_seconds_counts": {
+          "1": 1124,
+          "2": 65
+        },
+        "label_counts": {
+          "anomaly": {
+            "0": 739,
+            "1": 451
+          },
+          "changepoint": {
+            "0": 1186,
+            "1": 4
+          }
+        }
+      },
+      "equal_after_normalizing_line_endings": false,
+      "equal_columns": true,
+      "equal_timestamp_sequence": false,
+      "common_timestamps": 0,
+      "timestamps_only_earlier": 665,
+      "timestamps_only_later": 1190,
+      "numeric_changes_at_common_timestamps": null
+    },
+    {
+      "path": "data/valve1/1.csv",
+      "earlier": {
+        "git_blob_sha": "cef80132b20ddc2688b75c271939e2eff827b0dd",
+        "sha256": "39483f67a026d0d937e75a9c979bac87fd518ad3ad8d6f97d3d5150f85099e9b",
+        "size_bytes": 131848,
+        "columns": [
+          "datetime",
+          "Accelerometer1RMS",
+          "Accelerometer2RMS",
+          "Current",
+          "Pressure",
+          "Temperature",
+          "Thermocouple",
+          "Voltage",
+          "Volume Flow RateRMS",
+          "anomaly",
+          "changepoint"
+        ],
+        "row_count": 1145,
+        "min_timestamp": "2020-03-09 10:34:33",
+        "max_timestamp": "2020-03-09 10:54:33",
+        "adjacent_step_seconds_counts": {
+          "1": 1088,
+          "2": 56
+        },
+        "label_counts": {
+          "anomaly": {
+            "0": 743,
+            "1": 402
+          },
+          "changepoint": {
+            "0": 1141,
+            "1": 4
+          }
+        }
+      },
+      "later": {
+        "git_blob_sha": "d4ce8f6ed422f22efb2c2679f735fc3dd5ea60c5",
+        "sha256": "fe4493bf805baef4e6dfb864094275d8cc2ea80a16b3735e2752b18b6aefd812",
+        "size_bytes": 110330,
+        "columns": [
+          "datetime",
+          "Accelerometer1RMS",
+          "Accelerometer2RMS",
+          "Current",
+          "Pressure",
+          "Temperature",
+          "Thermocouple",
+          "Voltage",
+          "Volume Flow RateRMS",
+          "anomaly",
+          "changepoint"
+        ],
+        "row_count": 1145,
+        "min_timestamp": "2020-03-09 10:34:33",
+        "max_timestamp": "2020-03-09 10:54:33",
+        "adjacent_step_seconds_counts": {
+          "1": 1088,
+          "2": 56
+        },
+        "label_counts": {
+          "anomaly": {
+            "0": 743,
+            "1": 402
+          },
+          "changepoint": {
+            "0": 1141,
+            "1": 4
+          }
+        }
+      },
+      "equal_after_normalizing_line_endings": false,
+      "equal_columns": true,
+      "equal_timestamp_sequence": true,
+      "common_timestamps": 1145,
+      "timestamps_only_earlier": 0,
+      "timestamps_only_later": 0,
+      "numeric_changes_at_common_timestamps": {
+        "Accelerometer1RMS": {
+          "different_decimal_values": 513,
+          "different_beyond_tolerance": 0,
+          "max_absolute_delta": "6E-18"
+        },
+        "Accelerometer2RMS": {
+          "different_decimal_values": 331,
+          "different_beyond_tolerance": 0,
+          "max_absolute_delta": "1E-17"
+        },
+        "Current": {
+          "different_decimal_values": 293,
+          "different_beyond_tolerance": 2,
+          "max_absolute_delta": "236.12585999999998"
+        },
+        "Pressure": {
+          "different_decimal_values": 423,
+          "different_beyond_tolerance": 0,
+          "max_absolute_delta": "1E-16"
+        },
+        "Temperature": {
+          "different_decimal_values": 16,
+          "different_beyond_tolerance": 0,
+          "max_absolute_delta": "1E-14"
+        },
+        "Thermocouple": {
+          "different_decimal_values": 32,
+          "different_beyond_tolerance": 0,
+          "max_absolute_delta": "4E-15"
+        },
+        "Voltage": {
+          "different_decimal_values": 336,
+          "different_beyond_tolerance": 2,
+          "max_absolute_delta": "236.1258600000000001"
+        },
+        "Volume Flow RateRMS": {
+          "different_decimal_values": 20,
+          "different_beyond_tolerance": 0,
+          "max_absolute_delta": "2E-15"
+        },
+        "anomaly": {
+          "different_decimal_values": 0,
+          "different_beyond_tolerance": 0,
+          "max_absolute_delta": "0"
+        },
+        "changepoint": {
+          "different_decimal_values": 0,
+          "different_beyond_tolerance": 0,
+          "max_absolute_delta": "0"
+        }
+      }
+    }
+  ]
+}

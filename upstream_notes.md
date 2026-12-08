@@ -45,7 +45,15 @@ Status values: `open` (evidence still being gathered), `ready` (could be sent),
   rewritten on 2022-02-12/13. The repository files and commit messages we checked
   do not explain what changed. The TinyAD paper cites the 2020 release, so it is
   unclear which generation it used.
-- **To do before sending**: check whether the contents changed or only formatting
-  or line endings (if only formatting, mark `dropped`); search existing issues;
-  read the contribution guidelines.
+- **Sample check** (`results/preparation/skab_u3_sample_comparison.json`, two
+  paths only): the change is not only formatting or line endings.
+  - `data/valve1/1.csv`: the same 1,145 timestamps and labels in both
+    generations. Most numeric differences are at the 1e-14 level or below, but
+    `Current` and `Voltage` differ beyond tolerance at 2 timestamps each, by up
+    to 236.13. The `Volume Flow RateRMS` signal we use changes by at most 2e-15.
+  - `data/other/11.csv`: 665 rows in the earlier generation and 1,190 in the
+    later one, with no timestamp in common, so the values cannot be aligned.
+  - The other 24 shared paths have not been compared.
+- **To do before sending**: decide whether to compare the remaining paths;
+  search existing issues; read the contribution guidelines.
 - **Status**: open.
